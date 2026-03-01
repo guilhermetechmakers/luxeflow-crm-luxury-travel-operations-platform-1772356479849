@@ -1,68 +1,184 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    /* LuxeFlow Design System - Light Mode */
+    /* Primary: White backgrounds/cards */
+    --primary: 138 154 91;        /* #8A9A5B olive green for primary actions */
+    --primary-foreground: 255 255 255;
+
+    /* Secondary */
+    --secondary: 246 246 246;     /* #F6F6F6 */
+    --secondary-foreground: 34 34 34;
+
+    /* Accent: Olive green */
+    --accent: 138 154 91;         /* #8A9A5B */
+    --accent-foreground: 255 255 255;
+
+    /* Muted */
+    --muted: 238 238 238;         /* #EEEEEE */
+    --muted-foreground: 136 136 136; /* #888888 */
+
+    /* Destructive */
+    --destructive: 220 38 38;
+    --destructive-foreground: 255 255 255;
+
+    /* Success */
+    --success: 22 163 74;
+    --success-foreground: 255 255 255;
+
+    /* Warning */
+    --warning: 234 179 8;
+    --warning-foreground: 34 34 34;
+
+    /* Backgrounds */
+    --background: 255 255 255;    /* #FFFFFF */
+    --foreground: 34 34 34;       /* #222222 */
+
+    /* Card */
+    --card: 255 255 255;
+    --card-foreground: 34 34 34;
+
+    /* Popover */
+    --popover: 255 255 255;
+    --popover-foreground: 34 34 34;
+
+    /* Border */
+    --border: 229 231 235;
+    --input: 229 231 235;
+    --ring: 138 154 91;
+
+    /* Gold decorative */
+    --gold: 198 171 98;           /* #C6AB62 */
+
+    /* Sidebar */
+    --sidebar-bg: 250 250 250;
+    --sidebar-border: 238 238 238;
   }
-  a:hover {
-    color: #747bff;
+
+  * {
+    border-color: rgb(var(--border));
   }
-  button {
-    background-color: #f9f9f9;
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:bg-secondary hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:bg-secondary active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-destructive {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-5 py-2.5 text-sm font-medium text-destructive-foreground transition-all duration-200 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .card-base {
+    @apply rounded-lg border border-border bg-card p-6 shadow-card transition-all duration-200;
+  }
+
+  .card-interactive {
+    @apply card-base hover:shadow-card-hover hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .input-base {
+    @apply w-full rounded-lg border border-input bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .label-base {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary;
+  }
+
+  .badge-success {
+    @apply badge bg-success/10 text-success;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning/10 text-warning;
+  }
+
+  .badge-destructive {
+    @apply badge bg-destructive/10 text-destructive;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold/10 text-gold;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-gold bg-clip-text text-transparent;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded bg-gradient-to-r from-muted via-secondary to-muted bg-[length:200%_100%];
+  }
+
+  .page-container {
+    @apply p-6 lg:p-8 space-y-6;
+  }
+
+  .page-header {
+    @apply flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl font-semibold text-foreground;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--muted));
+    border-radius: 3px;
   }
 }
